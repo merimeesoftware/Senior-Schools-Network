@@ -138,5 +138,5 @@ Repeat for the other four hosts. Preview one path-and-query URL in the dashboard
 ## Uncertain choices
 
 - **`html_handling: auto-trailing-slash`** is the Workers default and matches this export. If a route 404s on the first deploy, inspect `out/` for `route.html` vs `route/index.html` before changing it.
-- **`workers.dev` stays enabled** (Wrangler default) so the first deploy has a URL before the custom domain exists. `public/_headers` sends `X-Robots-Tag: noindex` on that host and on Version URLs. Set `"workers_dev": false` later if that hostname should not remain public. `preview_urls` is `false`. There are no preview URLs (D-20261111-27).
+- **`workers.dev` is disabled** (`"workers_dev": false`) per the no-preview-URLs release policy (D-20261111-27). The canonical host is the seniorschools.org Custom Domain. `public/_headers` still sends `X-Robots-Tag: noindex` on `*.*.workers.dev` and Version URLs. `preview_urls` is `false`. There are no preview URLs.
 - **Workers Builds is the deploy.** It runs the build and Wrangler commands above. It does not run Jest. The suite still has pre-existing content-drift failures on `main`; run `bun run lint`, `bun run typecheck`, and `bun run test` locally.

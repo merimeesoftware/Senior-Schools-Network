@@ -17,6 +17,9 @@
   // No preview URLs, per Michael's release policy (D-20261111-27).
   // Functional testing happens before merge, and merge to main goes to prod.
   "preview_urls": false,
+  // No workers.dev URL, per the no-preview-URLs release policy (D-20261111-27).
+  // The canonical host is the seniorschools.org Custom Domain.
+  "workers_dev": false,
   // Canonical origin only. Do not add www.seniorschools.org or any
   // seniorschoolnetwork.* hostname. Those stay dashboard Bulk Redirects.
   "routes": [
